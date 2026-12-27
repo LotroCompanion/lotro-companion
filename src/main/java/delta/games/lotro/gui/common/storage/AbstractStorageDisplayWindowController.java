@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import delta.common.ui.swing.tables.panel.FilterUpdateListener;
-import delta.common.ui.swing.windows.DefaultDialogController;
+import delta.common.ui.swing.windows.DefaultWindowController;
 import delta.common.ui.swing.windows.WindowController;
 import delta.games.lotro.character.events.CharacterEvent;
 import delta.games.lotro.character.storage.StoredItem;
@@ -19,7 +19,7 @@ import delta.games.lotro.utils.events.GenericEventsListener;
  * Base class for controllers for a "storage" window (character or account).
  * @author DAM
  */
-public abstract class AbstractStorageDisplayWindowController extends DefaultDialogController implements GenericEventsListener<CharacterEvent>,FilterUpdateListener
+public abstract class AbstractStorageDisplayWindowController extends DefaultWindowController implements GenericEventsListener<CharacterEvent>,FilterUpdateListener
 {
   // Data
   protected StorageFilter _filter;

@@ -7,7 +7,7 @@ import java.awt.Insets;
 import java.util.List;
 
 import javax.swing.JComponent;
-import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
@@ -123,13 +123,13 @@ public class AccountStorageDisplayWindowController extends AbstractStorageDispla
   }
 
   @Override
-  protected JDialog build()
+  protected JFrame build()
   {
-    JDialog dialog=super.build();
-    dialog.setMinimumSize(new Dimension(950,350));
-    dialog.setSize(950,700);
-    dialog.setResizable(true);
-    return dialog;
+    JFrame frame=super.build();
+    frame.setMinimumSize(new Dimension(950,350));
+    frame.setSize(950,700);
+    frame.setResizable(true);
+    return frame;
   }
 
   @Override
@@ -166,7 +166,7 @@ public class AccountStorageDisplayWindowController extends AbstractStorageDispla
     String accountName=account.getAccountName();
     String serverName=_accountOnServer.getServerName();
     String title=Labels.getLabel("account.storage.window.title",new Object[] {accountName,serverName});
-    getDialog().setTitle(title);
+    getFrame().setTitle(title);
     // Update storage
     AccountServerStorage storage=new AccountServerStorage(accountName,serverName);
     Vault sharedVault=VaultsIo.load(account,serverName);

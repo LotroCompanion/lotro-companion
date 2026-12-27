@@ -6,7 +6,7 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 
 import javax.swing.JComponent;
-import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
@@ -94,13 +94,13 @@ public class CharacterStorageDisplayWindowController extends AbstractStorageDisp
   }
 
   @Override
-  protected JDialog build()
+  protected JFrame build()
   {
-    JDialog dialog=super.build();
-    dialog.setMinimumSize(new Dimension(900,350));
-    dialog.setSize(900,700);
-    dialog.setResizable(true);
-    return dialog;
+    JFrame frame=super.build();
+    frame.setMinimumSize(new Dimension(900,350));
+    frame.setSize(900,700);
+    frame.setResizable(true);
+    return frame;
   }
 
   @Override
@@ -136,7 +136,7 @@ public class CharacterStorageDisplayWindowController extends AbstractStorageDisp
     String name=_toon.getName();
     String serverName=_toon.getServerName();
     String title=Labels.getLabel("character.storage.window.title",new Object[]{name,serverName});
-    getDialog().setTitle(title);
+    getFrame().setTitle(title);
     // Update storage
     CharacterStorage characterStorage=StoragesIO.loadCharacterStorage(_toon);
     _summaryController.update(characterStorage);
