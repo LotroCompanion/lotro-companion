@@ -4,7 +4,6 @@ import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JComponent;
@@ -13,8 +12,6 @@ import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
 import delta.common.ui.swing.GuiFactory;
-import delta.common.ui.swing.tables.panel.FilterUpdateListener;
-import delta.common.ui.swing.windows.DefaultDialogController;
 import delta.common.ui.swing.windows.WindowController;
 import delta.games.lotro.account.Account;
 import delta.games.lotro.account.AccountOnServer;
@@ -28,15 +25,14 @@ import delta.games.lotro.character.storage.AccountServerStorage;
 import delta.games.lotro.character.storage.CharacterStorage;
 import delta.games.lotro.character.storage.StorageUtils;
 import delta.games.lotro.character.storage.StoragesIO;
-import delta.games.lotro.character.storage.StoredItem;
 import delta.games.lotro.character.storage.vaults.Vault;
 import delta.games.lotro.character.storage.vaults.io.VaultsIo;
 import delta.games.lotro.character.storage.wallet.Wallet;
 import delta.games.lotro.character.storage.wallet.io.xml.WalletsIO;
 import delta.games.lotro.gui.character.storage.StorageDisplayPanelController;
-import delta.games.lotro.gui.character.storage.StorageFilter;
 import delta.games.lotro.gui.character.storage.StorageFilterController;
 import delta.games.lotro.gui.character.storage.own.StorageButtonsPanelController;
+import delta.games.lotro.gui.common.storage.AbstractStorageDisplayWindowController;
 import delta.games.lotro.gui.utils.l10n.Labels;
 import delta.games.lotro.utils.events.EventsManager;
 import delta.games.lotro.utils.events.GenericEventsListener;
@@ -45,7 +41,7 @@ import delta.games.lotro.utils.events.GenericEventsListener;
  * Controller for an "account/server storage" window.
  * @author DAM
  */
-public class AccountStorageDisplayWindowController extends DefaultDialogController implements GenericEventsListener<CharacterEvent>,FilterUpdateListener
+public class AccountStorageDisplayWindowController extends AbstractStorageDisplayWindowController
 {
   /**
    * Window identifier.
@@ -55,13 +51,8 @@ public class AccountStorageDisplayWindowController extends DefaultDialogControll
   // Data
   private AccountOnServer _accountOnServer;
   private List<CharacterFile> _characters;
-  private StorageFilter _filter;
-  private List<StoredItem> _items;
   // Controllers
   private AccountStorageSummaryPanelController _summaryController;
-  private StorageDisplayPanelController _panelController;
-  private StorageFilterController _filterController;
-  private StorageButtonsPanelController _buttonsController;
   // Listeners
   private GenericEventsListener<AccountEvent> _accountEventsListener;
 
@@ -75,10 +66,6 @@ public class AccountStorageDisplayWindowController extends DefaultDialogControll
     super(parent);
     _accountOnServer=accountOnServer;
     _characters=AccountUtils.getCharacters(accountOnServer);
-    _filter=new StorageFilter();
-    _items=new ArrayList<StoredItem>();
-    updateContents();
-    EventsManager.addListener(CharacterEvent.class,this);
     _accountEventsListener=new GenericEventsListener<AccountEvent>()
     {
       @Override
@@ -95,6 +82,7 @@ public class AccountStorageDisplayWindowController extends DefaultDialogControll
       }
     };
     EventsManager.addListener(AccountEvent.class,_accountEventsListener);
+    updateContents();
   }
 
   @Override
@@ -168,13 +156,6 @@ public class AccountStorageDisplayWindowController extends DefaultDialogControll
     }
   }
 
-  @Override
-  public void filterUpdated()
-  {
-    _panelController.filterUpdated();
-    _buttonsController.filterUpdated();
-  }
-
   /**
    * Update contents.
    */
@@ -211,36 +192,18 @@ public class AccountStorageDisplayWindowController extends DefaultDialogControll
   @Override
   public void dispose()
   {
+    super.dispose();
     // Listeners
-    EventsManager.removeListener(CharacterEvent.class,this);
     EventsManager.removeListener(AccountEvent.class,_accountEventsListener);
     _accountEventsListener=null;
     // Data
     _accountOnServer=null;
     _characters=null;
-    _filter=null;
-    _items=null;
     // Controllers
     if (_summaryController!=null)
     {
       _summaryController.dispose();
       _summaryController=null;
     }
-    if (_panelController!=null)
-    {
-      _panelController.dispose();
-      _panelController=null;
-    }
-    if (_filterController!=null)
-    {
-      _filterController.dispose();
-      _filterController=null;
-    }
-    if (_buttonsController!=null)
-    {
-      _buttonsController.dispose();
-      _buttonsController=null;
-    }
-    super.dispose();
   }
 }

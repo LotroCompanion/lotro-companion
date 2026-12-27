@@ -4,8 +4,6 @@ import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.util.ArrayList;
-import java.util.List;
 
 import javax.swing.JComponent;
 import javax.swing.JDialog;
@@ -13,8 +11,6 @@ import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
 import delta.common.ui.swing.GuiFactory;
-import delta.common.ui.swing.tables.panel.FilterUpdateListener;
-import delta.common.ui.swing.windows.DefaultDialogController;
 import delta.common.ui.swing.windows.WindowController;
 import delta.games.lotro.character.CharacterFile;
 import delta.games.lotro.character.events.CharacterEvent;
@@ -22,19 +18,16 @@ import delta.games.lotro.character.events.CharacterEventType;
 import delta.games.lotro.character.storage.CharacterStorage;
 import delta.games.lotro.character.storage.StorageUtils;
 import delta.games.lotro.character.storage.StoragesIO;
-import delta.games.lotro.character.storage.StoredItem;
 import delta.games.lotro.gui.character.storage.StorageDisplayPanelController;
-import delta.games.lotro.gui.character.storage.StorageFilter;
 import delta.games.lotro.gui.character.storage.StorageFilterController;
+import delta.games.lotro.gui.common.storage.AbstractStorageDisplayWindowController;
 import delta.games.lotro.gui.utils.l10n.Labels;
-import delta.games.lotro.utils.events.EventsManager;
-import delta.games.lotro.utils.events.GenericEventsListener;
 
 /**
  * Controller for a "character storage" window.
  * @author DAM
  */
-public class CharacterStorageDisplayWindowController extends DefaultDialogController implements GenericEventsListener<CharacterEvent>,FilterUpdateListener
+public class CharacterStorageDisplayWindowController extends AbstractStorageDisplayWindowController
 {
   /**
    * Window identifier.
@@ -43,14 +36,9 @@ public class CharacterStorageDisplayWindowController extends DefaultDialogContro
 
   // Data
   private CharacterFile _toon;
-  private StorageFilter _filter;
-  private List<StoredItem> _items;
   // Controllers
   private StorageSummaryPanelController _summaryController;
-  private StorageDisplayPanelController _panelController;
   private DetailedStorageAccessPanelController _detailedAccessController;
-  private StorageFilterController _filterController;
-  private StorageButtonsPanelController _buttonsController;
 
   /**
    * Constructor.
@@ -61,10 +49,7 @@ public class CharacterStorageDisplayWindowController extends DefaultDialogContro
   {
     super(parent);
     _toon=toon;
-    _filter=new StorageFilter();
-    _items=new ArrayList<StoredItem>();
     updateContents();
-    EventsManager.addListener(CharacterEvent.class,this);
   }
 
   @Override
@@ -142,13 +127,6 @@ public class CharacterStorageDisplayWindowController extends DefaultDialogContro
     }
   }
 
-  @Override
-  public void filterUpdated()
-  {
-    _panelController.filterUpdated();
-    _buttonsController.filterUpdated();
-  }
-
   /**
    * Update contents.
    */
@@ -175,37 +153,19 @@ public class CharacterStorageDisplayWindowController extends DefaultDialogContro
   @Override
   public void dispose()
   {
-    EventsManager.removeListener(CharacterEvent.class,this);
+    super.dispose();
     // Data
     _toon=null;
-    _filter=null;
-    _items=null;
     // Controllers
     if (_summaryController!=null)
     {
       _summaryController.dispose();
       _summaryController=null;
     }
-    if (_panelController!=null)
-    {
-      _panelController.dispose();
-      _panelController=null;
-    }
     if (_detailedAccessController!=null)
     {
       _detailedAccessController.dispose();
       _detailedAccessController=null;
     }
-    if (_filterController!=null)
-    {
-      _filterController.dispose();
-      _filterController=null;
-    }
-    if (_buttonsController!=null)
-    {
-      _buttonsController.dispose();
-      _buttonsController=null;
-    }
-    super.dispose();
   }
 }
